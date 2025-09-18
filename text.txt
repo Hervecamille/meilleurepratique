@@ -1,0 +1,13 @@
+J'ai ce composant de carte de prix qui a plusieurs problèmes :
+1. Il y a une faute de frappe dans "box-shdow" (devrait être "box-shadow")
+2. La balise <h2> n'est pas fermée correctement (il manque le slash dans la balise fermante)
+3. Le design n'est pas responsive
+4. Le code n'est pas réutilisable pour différents forfaits
+
+Pouvez-vous :
+1. Corriger les erreurs de syntaxe
+2. Rendre la carte responsive avec des media queries
+3. Refactoriser le code en un composant réutilisable avec JavaScript qui peut générer des cartes dynamiquement en fonction des paramètres (titre, prix, caractéristiques)
+4. Utiliser des balises sémantiques HTML5 si possible
+5. Améliorer l'accessibilité avec les attributs ARIA
+6. S'assurer que les boutons sont bien interactifs

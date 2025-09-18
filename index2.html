@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Composant de carte de prix</title>
+    <style>
+        :root {
+            --primary-color: #2563eb;
+            --primary-hover: #1d4ed8;
+            --text-color: #333;
+            --background-color: #fff;
+            --border-color: #eee;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .pricing-card {
+            width: 100%;
+            max-width: 320px;
+            margin: 1rem auto;
+            background-color: var(--background-color);
+            box-shadow: var(--shadow);
+            border-radius: 8px;
+            padding: 1.5rem;
+            text-align: left;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .pricing-card__title {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            color: var(--text-color);
+        }
+
+        .pricing-card__price {
+            font-size: 1.25rem;
+            color: #16a34a;
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+        }
+
+        .pricing-card__features {
+            list-style: none;
+            padding: 0;
+            margin-bottom: 1.5rem;
+        }
+
+        .pricing-card__feature {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+        }
+
+        .pricing-card__feature:before {
+            content: "✓";
+            color: #16a34a;
+            margin-right: 0.5rem;
+        }
+
+        .pricing-card__btn {
+            background: var(--primary-color);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 4px;
+            width: 100%;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .pricing-card__btn:hover,
+        .pricing-card__btn:focus {
+            background: var(--primary-hover);
+            outline: none;
+        }
+
+        @media (max-width: 768px) {
+            .pricing-card {
+                max-width: 100%;
+                margin: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="pricing-container"></div>
+
+    <script>
+        class PricingCard {
+            constructor(title, price, features) {
+                this.title = title;
+                this.price = price;
+                this.features = features;
+            }
+
+            render() {
+                const card = document.createElement('article');
+                card.className = 'pricing-card';
+                card.setAttribute('aria-label', `Carte de prix: ${this.title}`);
+
+                card.innerHTML = `
+                    <h2 class="pricing-card__title">${this.title}</h2>
+                    <p class="pricing-card__price">${this.price}</p>
+                    <ul class="pricing-card__features" aria-label="Caractéristiques du forfait">
+                        ${this.features.map(feature => 
+                            `<li class="pricing-card__feature">${feature}</li>`
+                        ).join('')}
+                    </ul>
+                    <button class="pricing-card__btn" aria-label="Souscrire au forfait ${this.title}">
+                        Démarrer l'essai
+                    </button>
+                `;
+
+                // Ajouter l'événement au bouton
+                const button = card.querySelector('.pricing-card__btn');
+                button.addEventListener('click', () => {
+                    alert(`Souscription au forfait ${this.title} !`);
+                });
+
+                return card;
+            }
+        }
+
+        // Exemple d'utilisation
+        const container = document.getElementById('pricing-container');
+        
+        const basicPlan = new PricingCard(
+            "Forfait de base", 
+            "9,99 €/mois", 
+            ["1 Go de stockage", "Assistance de base", "Toutes les fonctionnalités principales"]
+        );
+        
+        const premiumPlan = new PricingCard(
+            "Forfait premium", 
+            "19,99 €/mois", 
+            ["10 Go de stockage", "Assistance prioritaire", "Toutes les fonctionnalités avancées", "Accès early"]
+        );
+
+        container.appendChild(basicPlan.render());
+        container.appendChild(premiumPlan.render());
+    </script>
+</body>
+</html>
